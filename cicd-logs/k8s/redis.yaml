@@ -1,0 +1,43 @@
+# For production, prefer a managed Redis or a Helm chart.
+# This manifest is a simple in-cluster Redis suitable for dev/test.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: cicd-logs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: cicd-logs
+spec:
+  selector:
+    app: redis
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: 6379
+  type: ClusterIP

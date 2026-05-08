@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cicd-logs-config
+  namespace: cicd-logs
+data:
+  # --- API / Redis / RQ ---
+  APP_PORT: "5000"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
+  RQ_QUEUE: "cicd_queue"
+  JOB_TTL_SECONDS: "86400"
+  REDIS_CONNECT_TIMEOUT: "3"
+  REDIS_SOCKET_TIMEOUT: "5"
+  # REDIS_URL: "redis://redis:6379/0"
+
+  # --- Postgres ---
+  DBHOST: "postgres"
+  DBPORT: "5432"
+  DB_NAME: "cicd_logs"
+  DB_USER: "cicd_logs"
+  DB_STRICT: "false"
+  DB_RETRY_INTERVAL_SECONDS: "10"
+
+  # --- GitLab ---
+  GITLAB_BASE_URL: "https://gitlab.kpit.com"
+  GITLAB_TIMEOUT_SECONDS: "60"
+
+  # --- LLM / AI analysis ---
+  # OPENAI_BASE_URL: "https://..."
+  OPENAI_MODEL: "kgpt-reasoning-text"
+
+  # --- Ticketing (optional) ---
+  # KAP_URL: "https://..."
+  # KAP_PROJECT_ID: "123"
+  # KAP_ISSUE_TRACKER_ID: "3"
+  # KAP_VERIFY_SSL: "true"
+  # KAP_TIMEOUT_SECONDS: "15"
+
+  # --- Logging (Grafana/Loki friendly) ---
+  LOG_LEVEL: "INFO"
+  LOG_FORMAT: "json"
+  SERVICE_NAME: "cicd-logs"
+  LOG_TO_FILE: "false"
+  # LOG_FILE_PATH: "webhook.log"

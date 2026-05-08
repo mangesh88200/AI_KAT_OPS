@@ -1,0 +1,25 @@
+FROM kdpr01.kpit.com/python:3.9-alpine
+
+
+RUN apk add --no-cache nano \
+                        git \
+                        build-base \
+                        libffi-dev\
+    && pip3 install --no-cache-dir fastapi \
+                                pyjwt \
+                                pydantic \
+                                cachetools \
+                                ldap3 \
+                                uvicorn \
+                                python-dotenv
+						
+
+WORKDIR /app
+
+COPY . /app
+
+# Make port 5000 available to the world outside this container
+EXPOSE 5000
+
+# Run app.py when the container launches
+CMD ["python3", "app.py"]

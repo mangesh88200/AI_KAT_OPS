@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: cicd-logs
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  # Create a real secret from your environment; this is an example file only:
+  # - secret.example.yaml
+  - redis.yaml
+  - api-deployment.yaml
+  - api-service.yaml
+  - worker-deployment.yaml

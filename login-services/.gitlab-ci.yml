@@ -1,0 +1,18 @@
+stages:
+  - Build
+  - Merge Request
+  
+ai_kat_ops_login_service Build:
+  image: kdpr01.kpit.com/docker
+  stage: Build
+  before_script:
+    - docker login -u $KDPR_USERNAME -p $KDPR_PASSWORD kdpr01.kpit.com
+  script:
+    - if [ $CI_COMMIT_REF_NAME == "dev" ]; then image=ai_kat_ops_login_service_dev; else image=ai_kat_ops_login_service; fi
+    - docker build -t kdpr01.kpit.com/$image . && docker push kdpr01.kpit.com/$image
+  only:
+    refs:
+      - master
+      - dev
+  tags:
+    - dind

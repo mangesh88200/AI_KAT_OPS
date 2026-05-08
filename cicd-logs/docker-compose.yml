@@ -1,0 +1,46 @@
+services:
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: always
+
+  api:
+    image: kdpr01.kpit.com/ai_kat_ops_cicd_logs_testing
+    container_name: fastapi_webhook
+    environment:
+      REDIS_HOST: redis
+    ports:
+      - "5005:5000"
+    depends_on:
+      - redis
+    restart: always
+
+  worker:
+    image: kdpr01.kpit.com/ai_kat_ops_cicd_logs_worker_testing
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      - redis
+    restart: always
+    deploy:
+      replicas: 3    # ← scale workers
+      restart_policy:
+        condition: on-failure
+
+  dashboard:
+    image: eoranged/rq-dashboard
+    container_name: rq_dashboard
+    environment:
+      RQ_REDIS_URL: redis://redis:6379
+    ports:
+      - "9181:9181"
+    depends_on:
+      - redis
+    restart: always
+
+volumes:
+  redis_data:

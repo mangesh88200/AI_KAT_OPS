@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-logs-worker
+  namespace: cicd-logs
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cicd-logs-worker
+  template:
+    metadata:
+      labels:
+        app: cicd-logs-worker
+    spec:
+      imagePullSecrets:
+        - name: kdpr-regcred
+      containers:
+        - name: worker
+          image: kdpr01.kpit.com/ai_kat_ops_cicd_logs_worker_testing
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: cicd-logs-config
+            - secretRef:
+                name: cicd-logs-secrets
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 1
+              memory: 1Gi

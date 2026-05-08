@@ -1,0 +1,377 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "CI/CD Logs API",
+      "description": "API for processing CI/CD logs",
+      "version": "1.0.0"
+    },
+    "servers": [
+      {
+        "url": "aiops-cicd-logs.kineto.kpit.com",
+        "description": "Base URL"
+      }
+    ],
+    "paths": {
+      "/webhook": {
+        "post": {
+          "summary": "Webhook endpoint for processing CI/CD logs",
+          "description": "This endpoint receives webhook requests from GitLab and processes the CI/CD logs",
+          "operationId": "webhook",
+          "tags": [
+            "Webhook"
+          ],
+          "requestBody": {
+            "description": "Webhook request body",
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Webhook request received successfully",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "OK"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The API endpoint is functioning correctly, and our tests were able to retrieve the expected data successfully. No issues found."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "201": {
+              "description": "Webhook POST request successfully created.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "Created"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The POST request successfully created a new resource, and our test was able to verify the newly created data. API is working as expected."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Webhook request Invalid",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "Bad Request"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The request was malformed or invalid, indicating a potential issue with the API endpoint or the data being sent. Further investigation is required to identify the root cause of this error."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Method Not Allowed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "Method Not Allowed"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The HTTP method is not allowed for the requested resource"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/process_logs": {
+        "post": {
+          "summary": "Process_logs endpoint for processing co-simulation logs",
+          "description": "This endpoint receives requests from JENKINS and processes the co-simulation logs",
+          "operationId": "process_logs",
+          "tags": [
+            "Process_logs"
+          ],
+          "requestBody": {
+            "description": "process_lags request body",
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessLogsRequest"
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Logs request received successfully",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "OK"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The API endpoint is functioning correctly, and our tests were able to retrieve the expected data successfully. No issues found."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "201": {
+              "description": "Logs POST request successfully created.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "Created"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The POST request successfully created a new resource, and our test was able to verify the newly created data. API is working as expected."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Logs request Invalid",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "Bad Request"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The request was malformed or invalid, indicating a potential issue with the API endpoint or the data being sent. Further investigation is required to identify the root cause of this error."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "405": {
+              "description": "Method Not Allowed",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "Method Not Allowed"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The HTTP method is not allowed for the requested resource"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/health": {
+        "get": {
+          "summary": "Checks the health of the service",
+          "description": "This endpoint returns the health status of the service",
+          "operationId": "healthCheck",
+          "tags": [
+            "Health"
+          ],
+          "responses": {
+            "200": {
+              "description": "Service is healthy",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "example": "OK"
+                      },
+                      "statusMessage": {
+                        "type": "string",
+                        "example": "The API endpoint is functioning correctly, and our tests were able to retrieve the expected data successfully. No issues found."
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "500": {
+              "$ref": "#/components/responses/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "WebhookRequest": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "name": {
+                  "type": "string",
+                  "example": "My Project"
+                }
+              }
+            },
+            "object_attributes": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "status": {
+                  "type": "string",
+                  "example": "failed"
+                }
+              }
+            },
+            "builds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "example": "failed"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "LogsRequest": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "name": {
+                  "type": "string",
+                  "example": "My Project"
+                }
+              }
+            },
+            "object_attributes": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "status": {
+                  "type": "string",
+                  "example": "failed"
+                }
+              }
+            },
+            "builds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "example": "failed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "ErrorResponse": {
+          "description": "Error response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "example": "Internal Server Error"
+                  },
+                  "statusMessage": {
+                    "type": "string",
+                    "example": "An unexpected error occurred while processing the request."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
